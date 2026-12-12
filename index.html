@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Castle Peak Partners</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Newsreader:opsz,wght@6..72,400&display=swap">
+<style>
+/* Layout idea: the logo alone, centered on paper, with one quiet link beneath it. */
+:root {
+  --paper: #fcf9f1;
+  --ink: #102643;
+  --rule: #d5d0c2;
+  --brass: #8a6d34;
+  --display: "Marcellus", "Trajan Pro", "Times New Roman", serif;
+  --body: "Newsreader", "Iowan Old Style", Georgia, serif;
+  color-scheme: light;
+}
+html, body { height: 100%; margin: 0; }
+body { background: var(--paper); color: var(--ink); box-sizing: border-box; padding: 24px; display: flex; align-items: center; justify-content: center; }
+.home { display: flex; flex-direction: column; align-items: center; gap: 28px; }
+.links { display: flex; gap: 28px; }
+.home img { width: min(240px, 60vw); height: auto; }
+.link { font-family: var(--display); font-size: 12px; letter-spacing: 0.32em; margin-right: -0.32em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 14px 8px; }
+.link:hover { color: var(--brass); }
+.link:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+.view { display: none; max-width: 34em; flex-direction: column; align-items: flex-start; gap: 24px; font-family: var(--body); font-size: 19px; line-height: 1.6; }
+body.show-about #about, body.show-contact #contact { display: flex; }
+body.viewing { align-items: flex-start; padding-top: 10vh; padding-bottom: 10vh; height: auto; min-height: 100%; }
+body.viewing .home { display: none; }
+.view h1 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 14px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--brass); }
+.view p { margin: 0; }
+.record { list-style: none; margin: -8px 0 0; padding: 0; align-self: stretch; }
+.record li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.record li:last-child { border-bottom: 1px solid var(--rule); }
+.view .note { font-size: 15px; color: #46546a; margin-top: -8px; }
+.record .exit { color: #46546a; font-style: italic; }
+.view .lead { font-size: 26px; line-height: 1.35; text-wrap: balance; }
+.view h2 { margin: 16px 0 -12px; font-family: var(--display); font-weight: 400; font-size: 13px; letter-spacing: 0.28em; text-transform: uppercase; }
+.view .link { padding-left: 0; }
+.view p a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.view p a:hover { color: var(--brass); }
+</style>
+</head>
+<body>
+<main class="home">
+  <img src="logo.png" width="1400" height="411" alt="Castle Peak Partners">
+  <nav class="links" aria-label="Pages"><a class="link" data-view="about" href="#about">About</a><a class="link" data-view="contact" href="#contact">Contact</a></nav>
+</main>
+<article class="view" id="about">
+  <h1>About</h1>
+  <p class="lead">Capital is common. Conviction, patience and work are not.</p>
+  <p>Castle Peak Partners is a private holding company. We put capital and effort behind a small number of companies, in three ways.</p>
+  <h2>We invest</h2>
+  <p>The people behind Castle Peak have been backing founders and funds for years. Their personal track record includes:</p>
+  <ul class="record">
+    <li><span>Robinhood</span><span class="exit">(exit: IPO)</span></li>
+    <li><span>Fresh2</span><span class="exit">(exit: sale to public company)</span></li>
+    <li><span>Bowery Capital</span></li>
+    <li><span>Euclid Ventures</span></li>
+  </ul>
+  <p class="note">Investments made personally by Castle Peak's partners, not by the firm.</p>
+  <h2>We buy</h2>
+  <p>Operators, not a fund. We buy resilient businesses and back the people who run them. Our job is to put more behind the mission: capital, experience and momentum. No financial engineering. No fund clock.</p>
+  <h2>We represent</h2>
+  <p>The American market is the biggest prize in business and one of the hardest to enter. Through <a href="https://meimenind.com/">Meimen</a>, a Castle Peak brand, we bring proven industrial brands from Asia to American buyers: localization, sales and an American company that answers for the product.</p>
+  <h2>How we work</h2>
+  <p>Quick to decide. Slow to leave. You deal with partners, on terms you can read in one sitting.</p>
+  <p>If that sounds like your company, <a data-view="contact" href="#contact">write to us</a>.</p>
+  <a class="link" data-view="" href="#">Back</a>
+</article>
+<article class="view" id="contact">
+  <h1>Contact</h1>
+  <p class="lead"><a href="mailto:tim@castlepeak.partners">tim@castlepeak.partners</a></p>
+  <p>Founders, owners and brands: write to us directly. We answer.</p>
+  <a class="link" data-view="" href="#">Back</a>
+</article>
+<script>
+(function () {
+  var body = document.body, views = ["about", "contact"];
+  function show(name) {
+    views.forEach(function (v) { body.classList.toggle("show-" + v, v === name); });
+    body.classList.toggle("viewing", views.indexOf(name) !== -1);
+    window.scrollTo(0, 0);
+  }
+  document.querySelectorAll("[data-view]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); show(a.getAttribute("data-view")); });
+  });
+  show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
